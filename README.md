@@ -11,5 +11,7 @@
 Інтернет-магазин мерчу команди **Ford Motor Racing**.
 
 ## Виконані роботи
-* [x] **ЛР №1** — Мова гіпертекстової розмітки сайту HTML5 (`index.html`)
+* [x] **ЛР №1** — Мова гіпертекстової розмітки сайту HTML5 (`lab1/index.html`)
+* [x] **ЛР №2** — Таблиці в HTML5 та створення зображень засобами CSS3 (`lab2/index.html`, `lab2/style.css`)
+* [x] **ЛР №3** — Блочна верстка макета сайту за допомогою Float та Flexbox (`lab3/index.html`, `lab3/float-version/`, `lab3/flex-version/`)
 
