@@ -1,0 +1,277 @@
+<!-- 1 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="HTML5, CSS3, JavaScript, адаптивна верстка, Ford Motor Racing, ЛР 8">
+  <meta name="description" content="Магазин мерчу команди Ford Motor Racing — ЛР №8, варіант 142 (макет 22)">
+  <title>Потеряйко Єгор Володимирович, ІС-43, Лабораторна робота №8, Варіант 142</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 2 -->
+  <div class="topbar">
+    <div class="wrap row-between">
+      <div class="top-info">
+        <span>Тел.: <a href="tel:+380675142983">+380 (67) 514-29-83</a></span>
+        <span>Email: <a href="mailto:store@fordracing.ua">store@fordracing.ua</a></span>
+      </div>
+      <div class="top-social">
+        <a href="#contacts">IG</a>
+        <a href="#contacts">TG</a>
+        <a href="#contacts">YT</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="navbar" id="navbar">
+    <div class="wrap row-between nav-bar">
+      <a href="#home" class="brand">FORD<span>RACING</span></a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="#home" class="active">Головна</a>
+        <a href="#about">Про нас</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#team">Команда</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="cart-btn" id="cartOpen">Кошик <span id="cartCount">0</span></button>
+        <button type="button" class="burger" id="burger" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3 -->
+    <section class="hero" id="home">
+      <div class="wrap hero-box">
+        <p class="eyebrow yellow-text">Офіційна колекція 2026</p>
+        <h1>Одягай швидкість.<br>Мерч Ford Motor Racing.</h1>
+        <p class="hero-text">Ліцензовані куртки, худі, поло та аксесуари гоночного паддоку з доставкою по Україні.</p>
+        <a href="#catalog" class="btn btn-blue">До каталогу</a>
+      </div>
+    </section>
+
+    <section class="booking-wrap">
+      <div class="wrap">
+        <form class="booking-bar" id="orderForm" novalidate>
+          <div class="field">
+            <label for="uName">Ім'я</label>
+            <input type="text" id="uName" placeholder="Потеряйко Єгор">
+          </div>
+          <div class="field">
+            <label for="uPhone">Телефон</label>
+            <input type="tel" id="uPhone" placeholder="+380675142983">
+          </div>
+          <div class="field">
+            <label for="uItem">Мерч</label>
+            <select id="uItem">
+              <option value="">Оберіть товар</option>
+              <option>Худі Ford Racing Team</option>
+              <option>Куртка Softshell Motorsport</option>
+              <option>Кепка Ford Performance</option>
+              <option>Поло Paddock</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="uSize">Розмір</label>
+            <select id="uSize">
+              <option value="">Розмір</option>
+              <option>S</option>
+              <option>M</option>
+              <option>L</option>
+              <option>XL</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-blue submit-btn">Замовити</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="about-left">
+          <div class="showcase">
+            <span class="badge-tag">SEASON 2026</span>
+            <strong>FORD PERFORMANCE</strong>
+            <p>Team Paddock Collection</p>
+          </div>
+          <aside class="hours-card">
+            <div class="hours-top">
+              <h3>Графік роботи</h3>
+              <p>Пн–Пт: 09:00 – 20:00</p>
+              <p>Сб: 10:00 – 18:00</p>
+              <p>Нд: онлайн-замовлення</p>
+            </div>
+            <div class="hours-bottom">
+              <span>Гаряча лінія</span>
+              <a href="tel:+380675142983">+380 (67) 514-29-83</a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="about-right">
+          <p class="eyebrow">Ласкаво просимо до Ford Racing Store</p>
+          <h2>Стиль гоночного паддоку у кожній деталі</h2>
+          <p class="muted">
+            Ми пропонуємо фірмовий командний одяг та аксесуари Ford Motor Racing. Кожна позиція має посилені шви, стійку вишивку та сучасні дихаючі тканини для трибун і міста.
+          </p>
+          <div class="stats" id="statsBox">
+            <div><strong class="counter" data-target="125">0</strong><span>Років історії</span></div>
+            <div><strong class="counter" data-target="4850">0</strong><span>Клієнтів</span></div>
+            <div><strong class="counter" data-target="64">0</strong><span>Моделей мерчу</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="section alt-bg" id="catalog">
+      <div class="wrap">
+        <div class="center-head">
+          <p class="eyebrow">Каталог</p>
+          <h2>Колекція мерчу</h2>
+          <div class="filters">
+            <button type="button" class="filter-btn active" data-filter="all">Усі</button>
+            <button type="button" class="filter-btn" data-filter="cloth">Одяг</button>
+            <button type="button" class="filter-btn" data-filter="gear">Аксесуари</button>
+          </div>
+        </div>
+
+        <div class="catalog-grid">
+          <article class="card" data-cat="cloth">
+            <div class="card-icon">HD</div>
+            <div>
+              <h3>Худі Ford Racing Team</h3>
+              <p class="price">3 490 ₴</p>
+              <p class="muted">Щільний фліс 360 г/м² та об'ємна вишивка логотипу.</p>
+              <button type="button" class="add-btn" data-name="Худі Ford Racing Team" data-price="3490">У кошик</button>
+            </div>
+          </article>
+
+          <article class="card" data-cat="cloth">
+            <div class="card-icon">JK</div>
+            <div>
+              <h3>Куртка Softshell</h3>
+              <p class="price">5 890 ₴</p>
+              <p class="muted">Вітрозахисна мембрана та проклеєні блискавки.</p>
+              <button type="button" class="add-btn" data-name="Куртка Softshell" data-price="5890">У кошик</button>
+            </div>
+          </article>
+
+          <article class="card" data-cat="gear">
+            <div class="card-icon">CP</div>
+            <div>
+              <h3>Кепка Performance</h3>
+              <p class="price">1 250 ₴</p>
+              <p class="muted">Шестиклинний крій та металева пряжка регулювання.</p>
+              <button type="button" class="add-btn" data-name="Кепка Performance" data-price="1250">У кошик</button>
+            </div>
+          </article>
+
+          <article class="card" data-cat="cloth">
+            <div class="card-icon">PL</div>
+            <div>
+              <h3>Командне поло</h3>
+              <p class="price">2 190 ₴</p>
+              <p class="muted">Дихаюча тканина піке з шевронами партнерів.</p>
+              <button type="button" class="add-btn" data-name="Командне поло" data-price="2190">У кошик</button>
+            </div>
+          </article>
+
+          <article class="card" data-cat="cloth">
+            <div class="card-icon">GT</div>
+            <div>
+              <h3>Футболка GT Heritage</h3>
+              <p class="price">1 490 ₴</p>
+              <p class="muted">100% бавовна, лімітований принт на честь Ле-Ману.</p>
+              <button type="button" class="add-btn" data-name="Футболка GT Heritage" data-price="1490">У кошик</button>
+            </div>
+          </article>
+
+          <article class="card" data-cat="gear">
+            <div class="card-icon">BP</div>
+            <div>
+              <h3>Рюкзак Pit Lane</h3>
+              <p class="price">2 850 ₴</p>
+              <p class="muted">Водостійкий нейлон та відсік для ноутбука 16".</p>
+              <button type="button" class="add-btn" data-name="Рюкзак Pit Lane" data-price="2850">У кошик</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="section" id="team">
+      <div class="wrap team-grid">
+        <div class="team-intro">
+          <p class="eyebrow">Команда</p>
+          <h2>Наші експерти</h2>
+          <p class="muted">Спеціалісти з екіпірування, які формують колекції та допомагають з вибором розміру.</p>
+          <a href="#catalog" class="btn btn-yellow">Весь каталог</a>
+        </div>
+
+        <article class="member">
+          <div class="avatar">ОК</div>
+          <div class="member-info">
+            <h3>Олександр Кравченко</h3>
+            <p>Директор магазину</p>
+            <div class="member-links"><a href="#contacts">TG</a><a href="#contacts">IG</a></div>
+          </div>
+        </article>
+
+        <article class="member">
+          <div class="avatar">МД</div>
+          <div class="member-info">
+            <h3>Максим Дорошенко</h3>
+            <p>Дизайнер колекцій</p>
+            <div class="member-links"><a href="#contacts">TG</a><a href="#contacts">IG</a></div>
+          </div>
+        </article>
+
+        <article class="member">
+          <div class="avatar">АС</div>
+          <div class="member-info">
+            <h3>Андрій Соколов</h3>
+            <p>Керівник логістики</p>
+            <div class="member-links"><a href="#contacts">TG</a><a href="#contacts">IG</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="wrap row-between footer-row">
+      <p><strong>FORD RACING STORE</strong> · м. Київ, пр-т Берестейський, 37 · +380 (67) 514-29-83</p>
+      <p>&copy; 2026 Потеряйко Є. В., ІС-43, ФІОТ</p>
+    </div>
+  </footer>
+
+  <!-- 7 -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer">
+    <div class="row-between drawer-head">
+      <h3>Кошик</h3>
+      <button type="button" class="close-btn" id="cartClose">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartList"></div>
+    <div class="drawer-foot">
+      <div class="row-between total-row"><span>Разом:</span><strong id="cartTotal">0 ₴</strong></div>
+      <button type="button" class="btn btn-blue full-btn" id="checkoutBtn">Оформити замовлення</button>
+    </div>
+  </aside>
+
+  <button type="button" class="to-top" id="toTop" aria-label="Вгору">&uarr;</button>
+  <div class="toast-box" id="toastBox"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
