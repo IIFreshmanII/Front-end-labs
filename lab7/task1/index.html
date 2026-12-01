@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="React, Header, Content, Image, лабораторна робота 7, КПІ">
+  <meta name="description" content="Лабораторна робота №7, завдання 1: реалізація ЛР №4 за допомогою React-компонентів Header, Content, Image">
+  <title>Потеряйко Єгор Володимирович, ІС-43, Лабораторна робота №7, Варіант 142</title>
+  <style>
+    body {
+      margin: 24px;
+      background-color: #f0f4f8;
+      color: #1f2937;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    #education-info,
+    .hobbies-title {
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .city-link {
+      display: inline-block;
+    }
+
+    .city-link img,
+    #gallery img {
+      display: block;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    .controls {
+      margin: 14px 0;
+    }
+
+    .controls button {
+      margin-right: 8px;
+      margin-bottom: 8px;
+      padding: 8px 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background-color: #ffffff;
+      color: #1f2937;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .controls button:hover {
+      background-color: #e2e8f0;
+      border-color: #94a3b8;
+    }
+
+    #gallery img {
+      margin-top: 12px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 24px;
+      color: #003478;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+
+  <script type="text/babel">
+    const IMG_SRC = "../../img/vienna.jpg";
+    const START_WIDTH = 600;
+    const SIZE_STEP = 50;
+    const MIN_WIDTH = 100;
+
+    const HOBBIES = [
+      "Автоспорт",
+      "Важка атлетика",
+      "Велоспорт",
+      "Туризм та хайкінг"
+    ];
+
+    const FAVORITE_MOVIES = [
+      "«Аутсайдери» (Ford v Ferrari), 2019",
+      "«Гонка» (Rush), 2013",
+      "«Еверест» (Everest), 2015"
+    ];
+
+    const firstElementSchemes = [
+      { bg: "#1d4ed8", color: "#ffffff" },
+      { bg: "#fef08a", color: "#1f2937" },
+      { bg: "", color: "" }
+    ];
+
+    const secondElementSchemes = [
+      { bg: "#0f766e", color: "#ffffff" },
+      { bg: "#fecdd3", color: "#1f2937" },
+      { bg: "", color: "" }
+    ];
+
+    function getSchemeStyle(step, schemes) {
+      if (step === 0) {
+        return {};
+      }
+      const scheme = schemes[(step - 1) % schemes.length];
+      return {
+        backgroundColor: scheme.bg,
+        color: scheme.color
+      };
+    }
+
+    function Header(props) {
+      return <h2>{props.name}</h2>;
+    }
+
+    function Image(props) {
+      return <img src={props.src} alt={props.alt} width={props.width} />;
+    }
+
+    class Content extends React.Component {
+      constructor(props) {
+        super(props);
+        this.state = {
+          firstStep: 0,
+          secondStep: 0,
+          mainWidth: START_WIDTH,
+          mainVisible: true,
+          gallery: [],
+          nextId: 1
+        };
+
+        this.handleFirstClick = this.handleFirstClick.bind(this);
+        this.handleSecondClick = this.handleSecondClick.bind(this);
+        this.addImage = this.addImage.bind(this);
+        this.growImage = this.growImage.bind(this);
+        this.shrinkImage = this.shrinkImage.bind(this);
+        this.deleteImage = this.deleteImage.bind(this);
+      }
+
+      handleFirstClick() {
+        this.setState(function (state) {
+          return { firstStep: state.firstStep + 1 };
+        });
+      }
+
+      handleSecondClick() {
+        this.setState(function (state) {
+          return { secondStep: state.secondStep + 1 };
+        });
+      }
+
+      addImage() {
+        this.setState(function (state) {
+          return {
+            gallery: [...state.gallery, { id: state.nextId, width: START_WIDTH }],
+            nextId: state.nextId + 1
+          };
+        });
+      }
+
+      resizeLast(delta) {
+        this.setState(function (state) {
+          const lastIndex = state.gallery.length - 1;
+          if (lastIndex >= 0) {
+            const updatedGallery = state.gallery.map(function (item, idx) {
+              if (idx === lastIndex) {
+                return { ...item, width: Math.max(MIN_WIDTH, item.width + delta) };
+              }
+              return item;
+            });
+            return { gallery: updatedGallery };
+          }
+          if (state.mainVisible) {
+            return { mainWidth: Math.max(MIN_WIDTH, state.mainWidth + delta) };
+          }
+          return null;
+        });
+      }
+
+      growImage() {
+        this.resizeLast(SIZE_STEP);
+      }
+
+      shrinkImage() {
+        this.resizeLast(-SIZE_STEP);
+      }
+
+      deleteImage() {
+        this.setState(function (state) {
+          if (state.gallery.length > 0) {
+            return { gallery: state.gallery.slice(0, -1) };
+          }
+          if (state.mainVisible) {
+            return { mainVisible: false };
+          }
+          return null;
+        });
+      }
+
+      render() {
+        const s = this.state;
+
+        return (
+          <div>
+            <p>Місце народження: 19 серпня 2007 року, м. Київ</p>
+
+            <p
+              id="education-info"
+              style={getSchemeStyle(s.firstStep, firstElementSchemes)}
+              onClick={this.handleFirstClick}
+            >
+              Освіта: Ліцей №227, м. Київ;<br />
+              НТУУ «КПІ ім. Ігоря Сікорського», м. Київ
+            </p>
+
+            <p
+              className="hobbies-title"
+              style={getSchemeStyle(s.secondStep, secondElementSchemes)}
+              onClick={this.handleSecondClick}
+            >
+              Хобі:
+            </p>
+            <ul>
+              {HOBBIES.map(function (hobby) {
+                return <li key={hobby}>{hobby}</li>;
+              })}
+            </ul>
+
+            <p>Улюблені фільми:</p>
+            <ol>
+              {FAVORITE_MOVIES.map(function (movie) {
+                return <li key={movie}>{movie}</li>;
+              })}
+            </ol>
+
+            <p>Улюблені міста: Київ та Відень</p>
+            <p>
+              Київ — моє рідне місто, яке я ціную за його динаміку, дніпровські схили та зручні маршрути для прогулянок і велопоїздок. Серед європейських міст, де я бував, найбільше враження справив Відень — столиця Австрії. Це місто поєднує величну історичну архітектуру, зразкову транспортну систему, затишні вулички старого центру та цікаві технічні музеї.
+            </p>
+
+            <a
+              className="city-link"
+              href="https://www.wien.gv.at/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {s.mainVisible && (
+                <Image src={IMG_SRC} alt="Панорама Відня" width={s.mainWidth} />
+              )}
+            </a>
+
+            <div className="controls">
+              <button type="button" id="btn-add" onClick={this.addImage}>Додати</button>
+              <button type="button" id="btn-grow" onClick={this.growImage}>Збільшити</button>
+              <button type="button" id="btn-shrink" onClick={this.shrinkImage}>Зменшити</button>
+              <button type="button" id="btn-delete" onClick={this.deleteImage}>Видалити</button>
+            </div>
+
+            <div id="gallery">
+              {s.gallery.map(function (item) {
+                return (
+                  <Image
+                    key={item.id}
+                    src={IMG_SRC}
+                    alt="Панорама Відня"
+                    width={item.width}
+                  />
+                );
+              })}
+            </div>
+
+            <a className="back-link" href="../index.html">&larr; До вибору завдання</a>
+          </div>
+        );
+      }
+    }
+
+    function App() {
+      return (
+        <>
+          <Header name="Потеряйко Єгор Володимирович" />
+          <Content />
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>

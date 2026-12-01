@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="React, GoodsCard, props, Ford Motor Racing, мерч, лабораторна робота 7">
+  <meta name="description" content="Лабораторна робота №7, завдання 2: галерея мерчу Ford Motor Racing на основі React-компонента GoodsCard">
+  <title>Потеряйко Єгор Володимирович, ІС-43, Лабораторна робота №7, Варіант 142</title>
+  <style>
+    :root {
+      --bg: #f0f4f8;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #5b6778;
+      --line: #d4dce6;
+      --ford-blue: #003478;
+      --ford-accent: #e11d48;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 44px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 8px;
+      color: var(--ford-blue);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .brand-tag {
+      margin: 0 0 6px;
+      color: var(--ford-accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+    }
+
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .count-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background-color: #ffffff;
+      color: var(--ford-blue);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(0, 52, 120, 0.12);
+    }
+
+    .card-photo {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background-color: #0b1f3a;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-category {
+      margin: 0 0 6px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .card-name {
+      margin: 0 0 12px;
+      font-size: 1.04rem;
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .card-price {
+      margin: 0;
+      font-weight: 800;
+      font-size: 1.18rem;
+      color: var(--ford-blue);
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+
+  <script type="text/babel">
+    const SHAPES = {
+      hoodie:
+        '<path d="M145 90 L110 120 L125 185 L145 180 L145 225 L255 225 L255 180 L275 185 L290 120 L255 90 L232 104 Q200 116 168 104 Z" fill="#ffffff" fill-opacity="0.95"/>' +
+        '<path d="M168 104 Q200 66 232 104" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>' +
+        '<path d="M168 178 L232 178 L240 206 L160 206 Z" fill="none" stroke="#003478" stroke-width="4"/>',
+      cap:
+        '<path d="M128 175 C128 112 252 112 252 175 Z" fill="#ffffff" fill-opacity="0.95"/>' +
+        '<path d="M122 175 Q215 162 292 184 Q230 198 122 186 Z" fill="#e2e8f0"/>' +
+        '<circle cx="190" cy="116" r="6" fill="#e11d48"/>',
+      polo:
+        '<path d="M148 92 L112 126 L132 152 L152 138 L152 225 L248 225 L248 138 L268 152 L288 126 L252 92 L226 102 L200 124 L174 102 Z" fill="#ffffff" fill-opacity="0.95"/>' +
+        '<path d="M200 124 L200 158" stroke="#003478" stroke-width="5" stroke-linecap="round"/>',
+      jacket:
+        '<path d="M144 92 L106 126 L120 192 L144 186 L144 226 L256 226 L256 186 L280 192 L294 126 L256 92 L226 98 L200 112 L174 98 Z" fill="#ffffff" fill-opacity="0.95"/>' +
+        '<path d="M200 112 L200 226" stroke="#003478" stroke-width="5"/>' +
+        '<path d="M144 148 L256 148" stroke="#e11d48" stroke-width="8"/>',
+      tshirt:
+        '<path d="M148 94 L110 126 L132 154 L152 138 L152 224 L248 224 L248 138 L268 154 L290 126 L252 94 Q200 116 148 94 Z" fill="#ffffff" fill-opacity="0.95"/>' +
+        '<rect x="172" y="144" width="56" height="16" rx="8" fill="#003478"/>',
+      backpack:
+        '<path d="M176 92 C176 74 224 74 224 92" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>' +
+        '<rect x="142" y="92" width="116" height="132" rx="28" fill="#ffffff" fill-opacity="0.95"/>' +
+        '<rect x="160" y="154" width="80" height="52" rx="12" fill="none" stroke="#003478" stroke-width="5"/>',
+      mug:
+        '<rect x="156" y="88" width="88" height="18" rx="6" fill="#e2e8f0"/>' +
+        '<path d="M162 106 L238 106 L228 222 L172 222 Z" fill="#ffffff" fill-opacity="0.95"/>' +
+        '<rect x="167" y="142" width="66" height="30" rx="4" fill="#003478"/>',
+      beanie:
+        '<circle cx="200" cy="88" r="14" fill="#e11d48"/>' +
+        '<path d="M138 178 C138 102 262 102 262 178 Z" fill="#ffffff" fill-opacity="0.95"/>' +
+        '<rect x="132" y="172" width="136" height="34" rx="12" fill="#dbeafe"/>'
+    };
+
+    function createMerchPhoto(shapeKey, bgFrom, bgTo, tagText) {
+      const svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">' +
+        '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0%" stop-color="' + bgFrom + '"/>' +
+        '<stop offset="100%" stop-color="' + bgTo + '"/>' +
+        '</linearGradient></defs>' +
+        '<rect width="400" height="300" fill="url(#bg)"/>' +
+        '<polygon points="0,0 74,0 24,300 0,300" fill="#ffffff" fill-opacity="0.06"/>' +
+        '<polygon points="340,0 364,0 314,300 290,300" fill="#e11d48" fill-opacity="0.24"/>' +
+        SHAPES[shapeKey] +
+        '<text x="200" y="268" fill="#ffffff" fill-opacity="0.88" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2" text-anchor="middle">' + tagText + '</text>' +
+        '</svg>';
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const GOODS = [
+      {
+        id: 1,
+        category: "Одяг",
+        name: "Худі Ford Motor Racing Team",
+        price: 3490,
+        photo: createMerchPhoto("hoodie", "#002352", "#004799", "FORD MOTOR RACING")
+      },
+      {
+        id: 2,
+        category: "Головні убори",
+        name: "Кепка Ford Performance Classic",
+        price: 1250,
+        photo: createMerchPhoto("cap", "#0f172a", "#1e3a8a", "FORD PERFORMANCE")
+      },
+      {
+        id: 3,
+        category: "Одяг",
+        name: "Командне поло Ford Racing",
+        price: 2190,
+        photo: createMerchPhoto("polo", "#003478", "#0284c7", "TEAM EDITION")
+      },
+      {
+        id: 4,
+        category: "Верхній одяг",
+        name: "Куртка Softshell Ford Motorsport",
+        price: 5890,
+        photo: createMerchPhoto("jacket", "#111827", "#003478", "FORD MOTORSPORT")
+      },
+      {
+        id: 5,
+        category: "Одяг",
+        name: "Футболка Ford GT Heritage",
+        price: 1490,
+        photo: createMerchPhoto("tshirt", "#0b2545", "#1d4ed8", "GT HERITAGE")
+      },
+      {
+        id: 6,
+        category: "Аксесуари",
+        name: "Рюкзак Ford Racing Paddock",
+        price: 2850,
+        photo: createMerchPhoto("backpack", "#1e293b", "#0f4c81", "PADDOCK SERIES")
+      },
+      {
+        id: 7,
+        category: "Аксесуари",
+        name: "Термокухоль Ford Performance",
+        price: 990,
+        photo: createMerchPhoto("mug", "#091e3a", "#0369a1", "PIT LANE GEAR")
+      },
+      {
+        id: 8,
+        category: "Головні убори",
+        name: "Шапка Ford Racing Pit Crew",
+        price: 890,
+        photo: createMerchPhoto("beanie", "#0f172a", "#003478", "PIT CREW")
+      }
+    ];
+
+    function formatPrice(value) {
+      return value.toLocaleString("uk-UA") + " ₴";
+    }
+
+    function GoodsCard(props) {
+      return (
+        <article className="card">
+          <img className="card-photo" src={props.photo} alt={props.name} />
+          <div className="card-body">
+            <p className="card-category">{props.category}</p>
+            <h3 className="card-name">{props.name}</h3>
+            <p className="card-price">{formatPrice(props.price)}</p>
+          </div>
+        </article>
+      );
+    }
+
+    function GoodsGallery(props) {
+      return (
+        <section className="gallery" aria-label="Каталог мерчу Ford Motor Racing">
+          {props.items.map(function (item) {
+            return (
+              <GoodsCard
+                key={item.id}
+                photo={item.photo}
+                category={item.category}
+                name={item.name}
+                price={item.price}
+              />
+            );
+          })}
+        </section>
+      );
+    }
+
+    function App() {
+      return (
+        <main>
+          <div className="top-bar">
+            <div>
+              <a className="back-link" href="../index.html">&larr; До вибору завдання</a>
+              <p className="brand-tag">Ford Motor Racing Official Store</p>
+              <h1>Галерея мерчу команди</h1>
+              <p className="sub">Колекція екіпірування та аксесуарів Ford Performance</p>
+            </div>
+            <span className="count-pill">Позицій у каталозі: {GOODS.length}</span>
+          </div>
+          <GoodsGallery items={GOODS} />
+        </main>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
