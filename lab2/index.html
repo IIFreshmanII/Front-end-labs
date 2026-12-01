@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="HTML5, CSS3, таблиці, position, transform, лабораторна робота, КПІ">
+  <meta name="description" content="Лабораторна робота №2 з курсу «Основи FE-технологій» студента Потеряйка Є. В., група ІС-43">
+  <title>Потеряйко Єгор Володимирович, ІС-43, Лабораторна робота №2, Варіант 142</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --row-one-bg: #428f8f;
+      --row-one-text: #ffffff;
+      --row-two-bg: #f5f542;
+      --row-two-text: #171717;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: 6px;
+    }
+
+    .variant-table {
+      width: 100%;
+      min-width: 600px;
+      table-layout: fixed;
+      border-collapse: collapse;
+      border: 2px solid #5c6670;
+      background-color: #ffffff;
+    }
+
+    .variant-table col {
+      width: 25%;
+    }
+
+    .variant-table td {
+      height: 44px;
+      padding: 10px 12px;
+      border: 1px solid #5c6670;
+      text-align: center;
+      vertical-align: middle;
+      font-size: 0.94rem;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .row-one > td {
+      background-color: var(--row-one-bg);
+      color: var(--row-one-text);
+    }
+
+    .row-two > td {
+      background-color: var(--row-two-bg);
+      color: var(--row-two-text);
+    }
+
+    .row-empty > td {
+      background-color: #fafbfc;
+    }
+
+    .row-one:hover > td {
+      background-color: var(--row-two-bg);
+      color: var(--row-two-text);
+      cursor: pointer;
+    }
+
+    .row-two:hover > td {
+      background-color: var(--row-one-bg);
+      color: var(--row-one-text);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <p class="eyebrow">Лабораторна робота №2 · Варіант 142 (№2)</p>
+      <h1>Таблиці в HTML5 та CSS3-трансформації</h1>
+      <p class="subtitle">Потеряйко Єгор Володимирович, група ІС-43</p>
+    </header>
+
+    <section class="work-card" aria-labelledby="task-one-title">
+      <div class="section-heading">
+        <span class="task-number">01</span>
+        <div>
+          <h2 id="task-one-title">Завдання 1: Таблиця за варіантом №2</h2>
+          <p>Кольори рядків: <code>#428f8f</code> та <code>#f5f542</code> із взаємною зміною при наведенні курсора.</p>
+        </div>
+      </div>
+
+      <div class="table-scroll" role="region" aria-label="Таблиця варіанта 2" tabindex="0">
+        <table class="variant-table">
+          <colgroup>
+            <col>
+            <col>
+            <col>
+            <col>
+          </colgroup>
+          <tbody>
+            <tr class="row-one">
+              <td rowspan="3">Потеряйко</td>
+              <td>Єгор</td>
+              <td rowspan="3">Володимирович</td>
+              <td></td>
+            </tr>
+            <tr class="row-two">
+              <td>ІС-43</td>
+              <td>ЛР №2, Варіант 142</td>
+            </tr>
+            <tr class="row-empty">
+              <td></td>
+              <td></td>
+            </tr>
+            <tr class="row-empty">
+              <td></td>
+              <td colspan="2"></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="work-card" aria-labelledby="task-two-title">
+      <div class="section-heading">
+        <span class="task-number">02</span>
+        <div>
+          <h2 id="task-two-title">Завдання 2: Зображення засобами CSS (варіант №2)</h2>
+          <p>Побудова прапора Швейцарії двома способами: за допомогою <code>position</code> та <code>transform</code>.</p>
+        </div>
+      </div>
+
+      <div class="shape-grid">
+        <div class="shape-item">
+          <h3>Спосіб 1: position</h3>
+          <div class="shape-stage">
+            <div class="flag-frame flag-position" role="img" aria-label="Прапор Швейцарії, побудований через position">
+              <div class="cross-bar cross-v-pos"></div>
+              <div class="cross-bar cross-h-pos"></div>
+            </div>
+          </div>
+          <p class="shape-caption"><code>position: absolute; top / left</code></p>
+        </div>
+
+        <div class="shape-item">
+          <h3>Спосіб 2: transform</h3>
+          <div class="shape-stage">
+            <div class="flag-frame flag-transform" role="img" aria-label="Прапор Швейцарії, побудований через transform">
+              <div class="cross-bar cross-v-trans"></div>
+              <div class="cross-bar cross-h-trans"></div>
+            </div>
+          </div>
+          <p class="shape-caption"><code>transform: translate(...) rotate(90deg)</code></p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
