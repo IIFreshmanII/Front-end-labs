@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="HTML5, CSS3, JavaScript, події, регулярні вирази, лабораторна робота 5, КПІ">
+  <meta name="description" content="Лабораторна робота №5 з курсу «Основи FE-технологій» студента Потеряйка Є. В., група ІС-43">
+  <title>Потеряйко Єгор Володимирович, ІС-43, Лабораторна робота №5, Варіант 142</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-header">
+    <p class="eyebrow">Лабораторна робота №5 · Варіант 142</p>
+    <h1>Події JavaScript та регулярні вирази</h1>
+    <p class="subtitle">Потеряйко Єгор Володимирович, група ІС-43</p>
+  </header>
+
+  <main>
+    <section id="task1" aria-labelledby="task1-title">
+      <h2 id="task1-title">Завдання 1: Перевірка форми регулярними виразами (варіант №7)</h2>
+      <form id="regForm" novalidate>
+        <table class="form-table">
+          <tbody id="formBody"></tbody>
+        </table>
+        <div class="actions">
+          <button type="submit">Перевірити</button>
+          <button type="reset" class="secondary">Очистити</button>
+        </div>
+        <p id="formStatus" role="status"></p>
+      </form>
+    </section>
+
+    <section id="task2" aria-labelledby="task2-title">
+      <h2 id="task2-title">Завдання 2: Інтерактивна таблиця 6×6 (клітинка №34, варіант №2)</h2>
+      <div class="toolbar">
+        <div class="palette">
+          <label for="colorPicker">Палітра:</label>
+          <input type="color" id="colorPicker" value="#2563eb">
+          <div class="swatches" id="swatches"></div>
+        </div>
+        <button type="button" class="secondary" id="resetGrid">Скинути кольори</button>
+      </div>
+
+      <div class="grid-wrap">
+        <table id="grid"></table>
+      </div>
+      <p id="gridInfo"></p>
+    </section>
+  </main>
+
+  <dialog id="resultDialog">
+    <h3>Введена інформація</h3>
+    <div id="dialogContent"></div>
+    <button type="button" id="closeDialog">Закрити</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

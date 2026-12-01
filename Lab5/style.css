@@ -1,0 +1,286 @@
+:root {
+  --bg: #f0f4f8;
+  --card: #ffffff;
+  --ink: #17212b;
+  --muted: #5d6874;
+  --line: #d4dce6;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --err: #d93025;
+  --err-bg: #fdecea;
+  --ok: #15803d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.page-header {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 16px 8px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 16px 16px 36px;
+  display: grid;
+  gap: 24px;
+}
+
+section {
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 10px 26px rgba(23, 33, 43, 0.05);
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 1.18rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+input[type="text"] {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: var(--ink);
+}
+
+input[type="text"]:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background-color: var(--accent);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+button:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+button.secondary {
+  background-color: #ffffff;
+  color: var(--accent);
+}
+
+button.secondary:hover {
+  background-color: #eff6ff;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.form-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.form-table td {
+  border: 1px solid var(--line);
+  padding: 9px 10px;
+  vertical-align: top;
+}
+
+.form-table td.num {
+  width: 44px;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.form-table td.label {
+  width: 150px;
+  font-weight: 600;
+}
+
+.form-table input {
+  width: 100%;
+}
+
+.form-table .msg {
+  color: var(--err);
+  font-size: 0.84rem;
+  margin-top: 5px;
+}
+
+.form-table tr.error td {
+  background-color: var(--err-bg);
+}
+
+.form-table tr.error input {
+  border-color: var(--err);
+}
+
+#formStatus {
+  margin: 12px 0 0;
+  font-weight: 600;
+}
+
+#formStatus.bad {
+  color: var(--err);
+}
+
+#formStatus.good {
+  color: var(--ok);
+}
+
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  min-width: 320px;
+  max-width: 90vw;
+  box-shadow: 0 18px 40px rgba(23, 33, 43, 0.2);
+}
+
+dialog::backdrop {
+  background-color: rgba(15, 23, 42, 0.4);
+}
+
+dialog h3 {
+  margin: 0 0 12px;
+}
+
+dialog table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 8px 0 16px;
+}
+
+dialog td {
+  border: 1px solid var(--line);
+  padding: 7px 10px;
+}
+
+.palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.palette input[type="color"] {
+  width: 44px;
+  height: 36px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+.swatches {
+  display: flex;
+  gap: 6px;
+}
+
+.swatches button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px var(--line);
+  border-radius: 50%;
+}
+
+.grid-wrap {
+  overflow-x: auto;
+}
+
+#grid {
+  border-collapse: collapse;
+  margin: 12px 0;
+}
+
+#grid td {
+  width: 62px;
+  height: 62px;
+  text-align: center;
+  border: 1px solid #8a96a6;
+  font-size: 1.05rem;
+  user-select: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#grid td.target {
+  outline: 3px dashed var(--accent);
+  outline-offset: -5px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+#gridInfo {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .form-table td.label {
+    width: 110px;
+  }
+
+  #grid td {
+    width: 48px;
+    height: 48px;
+    font-size: 0.95rem;
+  }
+}
